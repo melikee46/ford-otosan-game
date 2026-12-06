@@ -1,3 +1,54 @@
-import React from 'react'; import ReactDOM from 'react-dom/client'; import { BrowserRouter, Routes, Route } from 'react-router-dom'; import { Home } from './pages/Home'; import { Demo } from './pages/Demo'; import { StyleGuide } from './pages/StyleGuide'; import { Mentor, MentorAsk } from './pages/Mentor'; import './styles/tokens.css'; import './styles/app.css'
-import { Yonetim } from './pages/Yonetim'
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/demo" element={<Demo />} /><Route path="/demo/stil" element={<StyleGuide />} /><Route path="/mentor" element={<Mentor />} /><Route path="/mentor/iste" element={<MentorAsk />} /><Route path="/yonetim" element={<Yonetim />} /></Routes></BrowserRouter></React.StrictMode>)
+import React, { Suspense, lazy } from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Home } from './pages/Home'
+import { Demo } from './pages/Demo'
+import { ErrorBoundary, SafeContentScreen, installGlobalErrorHandlers } from './components/ErrorBoundary'
+import { UpdatePrompt } from './components/UpdatePrompt'
+import { ScreenShell } from './components/ui'
+import './styles/tokens.css'
+import './styles/app.css'
+
+const StyleGuide = lazy(() => import('./pages/StyleGuide').then((m) => ({ default: m.StyleGuide })))
+const Mentor = lazy(() => import('./pages/Mentor').then((m) => ({ default: m.Mentor })))
+const MentorAsk = lazy(() => import('./pages/Mentor').then((m) => ({ default: m.MentorAsk })))
+const Yonetim = lazy(() => import('./pages/Yonetim').then((m) => ({ default: m.Yonetim })))
+
+installGlobalErrorHandlers()
+
+const route = (element: React.ReactNode) => (
+  <ErrorBoundary>
+    <Suspense
+      fallback={
+        <div className="phone-stage">
+          <div className="phone">
+            <ScreenShell>
+              <p className="muted">Yükleniyor...</p>
+            </ScreenShell>
+          </div>
+        </div>
+      }
+    >
+      {element}
+    </Suspense>
+  </ErrorBoundary>
+)
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <UpdatePrompt />
+        <Routes>
+          <Route path="/" element={route(<Home />)} />
+          <Route path="/demo" element={route(<Demo />)} />
+          <Route path="/demo/stil" element={route(<StyleGuide />)} />
+          <Route path="/mentor" element={route(<Mentor />)} />
+          <Route path="/mentor/iste" element={route(<MentorAsk />)} />
+          <Route path="/yonetim" element={route(<Yonetim />)} />
+          <Route path="*" element={route(<SafeContentScreen />)} />
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
+  </React.StrictMode>,
+)

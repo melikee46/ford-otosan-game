@@ -1,0 +1,101 @@
+{
+  "brand": "USTA YOLU",
+  "draftLabel": "Taslak: Ford onaylı prosedürle doğrulanacak",
+  "connection": {
+    "online": "Çevrimiçi",
+    "offline": "Yerel mod (bağlantı yok, oyun çalışır)"
+  },
+  "errorBoundary": {
+    "eyebrow": "Güvenli dönüş",
+    "title": "Bir şey ters gitti. Baştan başla",
+    "body": "İlerlemen korunmaya çalışıldı. Kaldığın yerden tekrar deneyebilir ya da temiz bir başlangıç yapabilirsin.",
+    "retry": "Kaldığım yerden dene",
+    "restart": "Baştan başla"
+  },
+  "contentError": {
+    "eyebrow": "İçerik kontrolü",
+    "title": "Bu adım bulunamadı.",
+    "body": "İçerik güvenli biçimde durduruldu. Ana ekrana dönüp devam edebilirsin.",
+    "backHome": "Ana ekrana dön"
+  },
+  "pwa": {
+    "ready": "Yeni sürüm hazır, yenile",
+    "refresh": "Yenile"
+  },
+  "audio": {
+    "unlock": "Sesi aç",
+    "unlocked": "Ses açık",
+    "listen": "Sesli dinle",
+    "textFallback": "Ses desteği yok; yazılı metin ekranda.",
+    "visualFeedback": "Dikkat uyarısı: adımı sakin biçimde tekrar kontrol et."
+  },
+  "offlineMessages": {
+    "mentorAsk": "Mentor onayı için bağlantı gerekir. Bağlantı yokken oyun ve ilerlemen cihazında çalışmayı sürdürür.",
+    "mentorConfirm": "Mentor onayını göndermek için internet bağlantısı gerekir. Bağlantı geldiğinde tekrar deneyebilirsin.",
+    "teamBoard": "Bağlantı yok; demo verisi gösteriliyor. Oyun yerel modda çalışır.",
+    "teamBoardLive": "Gövde hattı: takım ilerlemesi canlı güncelleniyor.",
+    "adminOffline": "Canlı pano verileri için bağlantı gerekir. Şu an yerel özet gösteriliyor."
+  },
+  "mentorAsk": {
+    "badge": "Mentor adımı",
+    "eyebrow": "Kritik senaryo tamamlandı",
+    "titleLine1": "Sahada gözlem",
+    "titleLine2": "iste.",
+    "intro": "Dijital rozetin hazır. Altın rozet için mentorunun saha gözlemi gerekir.",
+    "codeLabel": "Mentor kodu",
+    "qrAlt": "Mentor onay kodu, QR biçiminde",
+    "creating": "Kod hazırlanıyor…",
+    "waiting": "Mentora göster",
+    "waitingHelp": "Mentor bu 8 karakterli kodu kendi telefonundaki mentor ekranına girer ve kontrol listesini tamamlar.",
+    "approved": "Saha gözlemi onaylandı",
+    "approvedHelp": "Altın rozetin açıldı. Dijital başarı çalışma yetkisi değildir.",
+    "expiredTitle": "Kodun süresi doldu, yenile",
+    "expiredHelp": "Güvenlik için her kod kısa bir süre geçerlidir. Yeni bir kod al ve mentoruna göster.",
+    "errorTitle": "Kod oluşturulamadı",
+    "errorHelp": "Bağlantını kontrol edip yeni kod iste. Oyun ve ilerlemen cihazında kalır.",
+    "newCode": "Yeni kod al",
+    "openMentor": "Mentor ekranını aç",
+    "backToMap": "← Hücre haritası",
+    "safety": "Dijital başarı çalışma yetkisi değildir."
+  },
+  "mentor": {
+    "wordmark": "MENTOR",
+    "badge": "demo",
+    "eyebrow": "Mentor ekranı · saha gözlemi",
+    "title": "Kontrol listesi",
+    "codeLabel": "Operatörün 8 karakterli kodu",
+    "codePlaceholder": "Örn. 7KQ4MZ2H",
+    "checklistTitle": "Sahada gördüklerini işaretle",
+    "checks": {
+      "kilit_takildi": "Kişisel kilit takıldı",
+      "sifir_enerji_dogrulandi": "Sıfır enerji doğrulandı",
+      "cikis_kontrolu_yapildi": "Çıkış kontrolü yapıldı"
+    },
+    "pinLabel": "Mentor PIN'i (demo PIN)",
+    "pinHelp": "Demo PIN'i proje sorumlusundan al. PIN bu telefonda saklanmaz; sunucuda doğrulanır.",
+    "submit": "Saha gözlemini onayladım",
+    "submitting": "Kontrol ediliyor…",
+    "success": "Saha gözlemi onaylandı. Operatörün ekranı birkaç saniye içinde güncellenir.",
+    "invalid": "Geçersiz bilgi. Kodu, kontrol listesini ve PIN'i kontrol edip tekrar dene.",
+    "rateLimited": "Biraz bekleyip tekrar dene.",
+    "network": "Sunucuya ulaşılamadı. Bağlantı geldiğinde tekrar dene.",
+    "another": "Yeni onay ver",
+    "countSuffix": "onay verdin (yalnızca bu cihazda sayılır)",
+    "safety": "Dijital başarı çalışma yetkisi değildir.",
+    "back": "← Hücre haritası"
+  },
+  "admin": {
+    "wordmark": "YÖNETİM",
+    "live": "● Canlı",
+    "demo": "○ Demo verisi",
+    "eyebrow": "Pilot KPI raporu",
+    "title": "Takım özeti",
+    "completions": "Toplam tamamlama",
+    "approvals": "Mentor onayı",
+    "topWrong": "En çok yanlış seçilen kartlar",
+    "empty": "Henüz olay kaydı yok.",
+    "footer": "Anonim toplu veri · kişi bazlı veri yok",
+    "back": "← Hücre haritası",
+    "wrongPin": "PIN eşleşmedi."
+  }
+}
