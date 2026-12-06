@@ -1,0 +1,6 @@
+[
+  {"id":"usta","ad":"Usta","rol":"Tecrübeli · sıcak","not":"Sakin ol. Önce durumu gör, sonra elini uzat.","hair":"short","body":"wide","skin":"gold"},
+  {"id":"lider","ad":"Takım Lideri","rol":"Yardımcı · sakin","not":"Emin değilsen birlikte bakarız; soru sormak serbest.","hair":"curl","body":"round","skin":"brown"},
+  {"id":"hat","ad":"Hat","rol":"Üretim baskısı","not":"Hat bekliyor, bir saniyelik iş.","hair":"cap","body":"slim","skin":"light"},
+  {"id":"gezgin","ad":"Gezgin","rol":"Yeni göz · dikkatli","not":"Bir şeyi bilmiyorsam durur ve sorarım.","hair":"long","body":"tall","skin":"olive"}
+]

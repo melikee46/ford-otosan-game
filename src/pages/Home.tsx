@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'; import { ScreenShell } from '../components/ui'
+export function Home() { return <div className="app"><ScreenShell dark><div className="hero"><span className="eyebrow">Usta Yolu</span><h1>Yakında<br/>buradayız.</h1><p>Operatörler için güvenli kararları deneyimleten dijital simülasyon hazırlanıyor.</p><Link to="/demo"><button className="button primary" style={{marginTop:24}}>Demoyu aç</button></Link></div></ScreenShell></div> }
