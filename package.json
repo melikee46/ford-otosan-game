@@ -5,28 +5,33 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/gen-valid-cards.mjs",
+    "prebuild": "node scripts/gen-valid-cards.mjs && node scripts/gen-content-report.mjs && npm run verify",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "verify:content": "node scripts/verify-content.mjs",
+    "gen:content-report": "node scripts/gen-content-report.mjs",
+    "verify": "npm run check:secrets && npm run verify:content && vitest run && tsc --noEmit",
+    "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "latest",
     "@vitejs/plugin-react": "latest",
+    "motion": "^15.0.1",
+    "qrcode": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
-    "@supabase/supabase-js": "latest",
-    "qrcode": "latest",
-    "zod": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "zod": "latest"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "@types/qrcode": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@types/qrcode": "latest",
-    "vitest": "latest",
-    "vite-plugin-pwa": "latest"
+    "typescript": "latest",
+    "vite-plugin-pwa": "latest",
+    "vitest": "latest"
   }
 }

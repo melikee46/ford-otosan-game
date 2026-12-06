@@ -1,155 +1,237 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { Badge, Button, Card, ScreenShell, useOnlineStatus } from './ui'
-import { team, uiText } from '../content'
-import { getTeamCount, isLocalMode } from '../lib/supabase'
+import { BlueprintCellSvg, FULL_CELL_VIEWBOX } from './BlueprintCellSvg'
+import { IconBadge, IconCheck, IconLock, IconStatusDot, IconUser } from './Icons'
+import { characters, contentVersion, levelsData, team, uiText } from '../content'
+import type { GameState } from '../game/state'
+import type { LearningOutcome } from '../game/types'
+import { getTeamCount, isLocalMode, subscribeTeamCountSignal } from '../lib/supabase'
+import { createTeamBoardController } from '../lib/teamBoard'
+
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.1.0'
 
 export function CellMap({
-  criticalDone,
-  generalDone,
-  digitalBadge,
-  goldBadge,
-  streak,
-  onCritical,
-  onGeneral,
+  state,
+  forceOffline = false,
+  onSelectLevel,
+  onOpenGeneral,
+  onChangeCharacter,
+  onOpenBadges,
 }: {
-  criticalDone: boolean
-  generalDone: boolean
-  digitalBadge: boolean
-  goldBadge: boolean
-  streak: number
-  onCritical: () => void
-  onGeneral: () => void
+  state: GameState
+  forceOffline?: boolean
+  onSelectLevel: (levelId: string, startCardId?: string) => void
+  onOpenGeneral: () => void
+  onChangeCharacter: () => void
+  onOpenBadges: () => void
 }) {
   const [count, setCount] = useState(team.tamamlayan)
   const [live, setLive] = useState(false)
-  const online = useOnlineStatus()
+  const [selectedOutcome, setSelectedOutcome] = useState<LearningOutcome | null>(null)
+  const [zoomViewBox, setZoomViewBox] = useState(FULL_CELL_VIEWBOX)
+  const [zooming, setZooming] = useState(false)
+  const online = useOnlineStatus() && !forceOffline
+
+  const character = characters.find((c) => c.id === state.karakter) ?? characters[0]
+  const doneOutcomesCount = levelsData.kazanimlar.filter((k) => state.tamamlananKazanimlar.includes(k.id)).length
 
   useEffect(() => {
     if (!online || isLocalMode) {
       setLive(false)
       return
     }
-    let active = true
-    const refresh = () => {
-      void getTeamCount('genel')
-        .then((value) => {
-          if (active) {
-            setCount(value)
-            setLive(true)
-          }
-        })
-        .catch(() => active && setLive(false))
-    }
-    refresh()
-    const timer = window.setInterval(refresh, 15000)
-    return () => {
-      active = false
-      window.clearInterval(timer)
-    }
+    return createTeamBoardController({
+      fetchCount: () => getTeamCount('genel'),
+      subscribeSignal: subscribeTeamCountSignal,
+      onCount: setCount,
+      onLiveChange: setLive,
+      pollIntervalMs: 10_000,
+      debounceMs: 1000,
+    })
   }, [online])
 
-  const point = (done: boolean, label: string, x: number, y: number) => (
-    <g className={done ? 'map-point is-done' : 'map-point'} transform={`translate(${x} ${y})`}>
-      <circle r="13" />
-      <text y="4" textAnchor="middle">
-        {done ? '✓' : '•'}
-      </text>
-      <title>{`${label}: ${done ? 'tamamlandı' : 'bekliyor'}`}</title>
-    </g>
-  )
+  const handleStudyOutcome = () => {
+    if (!selectedOutcome || zooming) return
+    setZooming(true)
+    setZoomViewBox(selectedOutcome.zoomViewBox)
+    window.setTimeout(() => {
+      setZooming(false)
+      onSelectLevel(selectedOutcome.seviye_id, selectedOutcome.kart_id)
+    }, 400)
+  }
 
   return (
     <ScreenShell>
       <header className="topbar">
         <span className="wordmark">{uiText.brand}</span>
-        <div className="map-top">
-          <span aria-label={`Günlük seri: ${streak}`}>🔥 {streak}</span>
-          {goldBadge && <span aria-label="Altın rozet açık">🏅</span>}
+        <div className="badge-stack">
+          {state.digitalBadge && (
+            <span className="badge is-accent">
+              <IconBadge size={12} />
+              Dijital
+            </span>
+          )}
+          {state.goldBadge && (
+            <span className="badge is-ok">
+              <IconCheck size={12} />
+              Altın
+            </span>
+          )}
         </div>
       </header>
-      <div className="demo-copy">
-        <span className="eyebrow">Hücre haritası</span>
-        <h1>
-          Bugün nereden
-          <br />
-          başlıyoruz?
-        </h1>
-        <p className="muted">İstasyonu gözünle tara. Rota seç, tempo değil dikkat kazan.</p>
+
+      {forceOffline && (
+        <div style={{ marginBottom: 8 }}>
+          <Badge>{uiText.backupDemo.badge}</Badge>
+        </div>
+      )}
+
+      <div className="map-header-bar">
+        <span>{levelsData.hucreKod}</span>
+        <span>
+          {doneOutcomesCount}/{levelsData.kazanimlar.length} {uiText.cellMap.outcomeCountSuffix}
+        </span>
       </div>
+
+      <div className="map-actions-row">
+        <button type="button" className="button ghost" onClick={onChangeCharacter}>
+          <IconUser size={16} />
+          {uiText.cellMap.changeCharacter}
+        </button>
+        <button type="button" className="button ghost" onClick={onOpenBadges}>
+          <IconBadge size={16} />
+          {uiText.cellMap.badgesButton}
+        </button>
+      </div>
+
       <div className="cell-map">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Robot kaynak hücresi haritası">
-          <rect x="12" y="15" width="336" height="180" rx="16" fill="#e7eceb" />
-          <path d="M28 170 H332 M28 42 H332" stroke="#bdc8c8" strokeWidth="5" />
-          <rect x="250" y="52" width="58" height="72" rx="5" fill="#80909a" />
-          <path d="M260 68h38M260 79h38M260 90h38" stroke="#d8e0dd" strokeWidth="3" />
-          <path d="M75 145 Q100 120 112 82 L148 105" fill="none" stroke="#4f6d83" strokeWidth="16" strokeLinecap="round" />
-          <circle cx="75" cy="145" r="12" fill="#e8743b" />
-          <circle cx="112" cy="82" r="10" fill="#e8743b" />
-          <path d="M148 105 L177 76" stroke="#4f6d83" strokeWidth="10" />
-          <path d="M171 70 l20 6 -14 14" fill="none" stroke="#e8743b" strokeWidth="7" />
-          <rect x="42" y="55" width="38" height="30" rx="5" fill="#435975" />
-          <path d="M48 64h26M48 72h26" stroke="#e8743b" strokeWidth="3" />
-          <path d="M218 152 C218 130 236 130 236 152" fill="none" stroke="#5e818a" strokeWidth="8" />
-          <path d="M210 151h36" stroke="#5e818a" strokeWidth="8" />
-          <path d="M200 33v32" stroke="#5e818a" strokeWidth="5" />
-          <path d="M200 33h20" stroke="#5e818a" strokeWidth="5" />
-          {point(criticalDone, 'Hücre durdu', 75, 145)}
-          {point(generalDone, 'Vardiya başlıyor', 218, 152)}
-          <text x="260" y="145" fontSize="9" fill="#52616e">
-            ELEKTRİK
-          </text>
-          <text x="51" y="103" fontSize="9" fill="#52616e">
-            KİLİT
-          </text>
-        </svg>
+        <BlueprintCellSvg
+          outcomes={levelsData.kazanimlar}
+          completedIds={state.tamamlananKazanimlar}
+          selectedId={selectedOutcome?.id ?? null}
+          viewBox={zoomViewBox}
+          silhouette={character.silhouette}
+          onSelect={(outcome) => {
+            setZoomViewBox(FULL_CELL_VIEWBOX)
+            setSelectedOutcome(outcome)
+          }}
+        />
         <div className="map-legend">
-          <span>
-            <span className={`legend-symbol ${criticalDone ? 'is-done' : ''}`} aria-hidden="true">
-              {criticalDone ? '✓' : '•'}
-            </span>{' '}
-            Hücre durdu ({criticalDone ? 'Tamam' : 'Hazır'})
+          <span className="legend-item">
+            <IconStatusDot done size={14} />
+            {uiText.cellMap.legendDone}
           </span>
-          <span>
-            <span className={`legend-symbol ${generalDone ? 'is-done' : ''}`} aria-hidden="true">
-              {generalDone ? '✓' : '•'}
-            </span>{' '}
-            Vardiya ({generalDone ? 'Tamam' : 'Hazır'})
+          <span className="legend-item">
+            <IconStatusDot done={false} size={14} />
+            {uiText.cellMap.legendPending}
           </span>
         </div>
       </div>
-      <div className="stack">
-        <Button variant={generalDone ? 'safe' : 'primary'} onClick={onGeneral}>
-          {generalDone ? '✓ Vardiya tamamlandı' : 'Vardiya başlıyor · hafif'}
-        </Button>
-        <Button variant={criticalDone ? 'safe' : 'primary'} onClick={onCritical}>
-          {criticalDone ? '✓ Hücre durdu tamamlandı' : 'Hücre durdu · dikkatli'}
-        </Button>
+
+      {selectedOutcome ? (
+        <Card className="node-detail-card">
+          <div className="node-detail-head">
+            <span className="eyebrow">{selectedOutcome.etiket}</span>
+            <span className={`badge ${state.tamamlananKazanimlar.includes(selectedOutcome.id) ? 'is-ok' : ''}`}>
+              <IconStatusDot done={state.tamamlananKazanimlar.includes(selectedOutcome.id)} size={12} />
+              {state.tamamlananKazanimlar.includes(selectedOutcome.id)
+                ? uiText.cellMap.legendDone
+                : uiText.cellMap.legendPending}
+            </span>
+          </div>
+          <h2 style={{ fontSize: 18, marginBottom: 6 }}>{selectedOutcome.tamAd}</h2>
+          <p className="muted microcopy" style={{ margin: '0 0 12px' }}>
+            <strong>{uiText.cellMap.whyLabel}</strong> {selectedOutcome.neden_onemli}
+          </p>
+          <Button onClick={handleStudyOutcome} disabled={zooming}>
+            {uiText.cellMap.studyButton}
+          </Button>
+        </Card>
+      ) : (
+        <p className="muted microcopy" style={{ margin: '0 0 12px' }}>
+          {uiText.cellMap.blueprintHint}
+        </p>
+      )}
+
+      <div className="section-title">{uiText.cellMap.levelsHeading}</div>
+      <div className="level-list">
+        {levelsData.seviyeler.map((lvl) => {
+          const locked = lvl.durum === 'kilitli'
+          const done = state.tamamlananSeviyeler.includes(lvl.id)
+          return (
+            <button
+              type="button"
+              key={lvl.id}
+              disabled={locked}
+              className={`level-card ${locked ? 'is-locked' : ''} ${done ? 'is-done' : ''}`}
+              onClick={() => !locked && onSelectLevel(lvl.id)}
+            >
+              <div className="level-card-top">
+                <span className="eyebrow">{lvl.kod}</span>
+                <span className={`badge ${locked ? '' : done ? 'is-ok' : 'is-accent'}`}>
+                  {locked ? (
+                    <>
+                      <IconLock size={12} />
+                      {lvl.etiket ?? uiText.cellMap.levelLockedBadge}
+                    </>
+                  ) : done ? (
+                    <>
+                      <IconCheck size={12} />
+                      {uiText.cellMap.levelDoneBadge}
+                    </>
+                  ) : (
+                    uiText.cellMap.levelOpenBadge
+                  )}
+                </span>
+              </div>
+              <strong>{lvl.baslik}</strong>
+              <small>{lvl.aciklama}</small>
+            </button>
+          )
+        })}
+
+        <button
+          type="button"
+          className={`level-card ${state.generalCompleted ? 'is-done' : ''}`}
+          onClick={onOpenGeneral}
+        >
+          <div className="level-card-top">
+            <span className="eyebrow">TARAMA</span>
+            <span className={`badge ${state.generalCompleted ? 'is-ok' : ''}`}>
+              <IconStatusDot done={state.generalCompleted} size={12} />
+              {state.generalCompleted ? uiText.cellMap.levelDoneBadge : uiText.cellMap.levelOpenBadge}
+            </span>
+          </div>
+          <strong>{uiText.cellMap.generalLinkTitle}</strong>
+          <small>{uiText.cellMap.generalLinkDesc}</small>
+        </button>
       </div>
-      <Card>
+
+      <Card style={{ marginTop: 14 }}>
         <div className="team-head">
           <div>
-            <Badge>{live && online ? '● Canlı takım panosu' : '○ Demo verisi'}</Badge>
+            <Badge>{live && online ? 'Canlı takım panosu' : 'Yerel görünüm'}</Badge>
             <h2>{team.hat}</h2>
           </div>
-          <strong>
-            {count}/{team.toplam}
+          <strong className="mono">
+            {live && online ? `${count}/${team.toplam}` : '—'}
           </strong>
         </div>
         <div className="team-bar" aria-hidden="true">
-          <span style={{ width: `${Math.min((count / team.toplam) * 100, 100)}%` }} />
+          <span style={{ width: `${live && online ? Math.min((count / team.toplam) * 100, 100) : 0}%` }} />
         </div>
-        <p className="muted" role="status">
+        <p className="muted microcopy" role="status" style={{ margin: 0 }}>
           {live && online ? uiText.offlineMessages.teamBoardLive : uiText.offlineMessages.teamBoard}
         </p>
       </Card>
+
       <div className="badge-row">
-        <div className="badge-stack">
-          {digitalBadge && <Badge>✓ Dijital rozet · açık</Badge>}
-          <Badge>{goldBadge ? '🏅 Altın rozet · açık' : '🔒 Altın rozet · mentor kilitli'}</Badge>
-        </div>
         <Link className="back" to="/mentor">
-          Mentor ekranı ↗
+          Mentor ekranı
+        </Link>
+        <Link className="back microcopy" to="/demo/hakkinda">
+          v{APP_VERSION} · {contentVersion.surum} · {contentVersion.taslakSayisi}/{contentVersion.toplamKart} taslak
         </Link>
       </div>
       <small className="draft-label">{uiText.draftLabel}</small>

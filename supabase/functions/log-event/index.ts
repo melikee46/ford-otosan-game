@@ -56,6 +56,18 @@ const handler = createLogEventHandler({
     if (error) throw new Error(error.message)
     return Boolean(data)
   },
+
+  async notifyCountUpdated() {
+    await fetch(`${supabaseUrl}/realtime/v1/api/broadcast`, {
+      method: 'POST',
+      headers: {
+        apikey: serverKey,
+        Authorization: `Bearer ${serverKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ messages: [{ topic: 'team-count-updates', event: 'count_updated', payload: {} }] }),
+    })
+  },
 })
 
 Deno.serve(handler)

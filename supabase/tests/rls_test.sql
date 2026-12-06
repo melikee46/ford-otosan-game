@@ -192,4 +192,51 @@ begin
   raise notice 'OK: completions (device_id, scenario) tekilliği doğrulandı.';
 end $$;
 
+-- ===== 005_admin_stats.sql testleri =====
+set local role anon;
+
+do $$
+begin
+  perform * from public.admin_attempts limit 1;
+  raise exception 'HATA: anon admin_attempts okuyabildi!';
+exception
+  when insufficient_privilege then
+    raise notice 'OK: anon admin_attempts erişimi engellendi.';
+end $$;
+
+do $$
+begin
+  perform public.get_admin_stats_secure();
+  raise exception 'HATA: anon get_admin_stats_secure çağırabildi!';
+exception
+  when insufficient_privilege then
+    raise notice 'OK: anon get_admin_stats_secure engellendi.';
+end $$;
+
+do $$
+begin
+  perform public.get_admin_metrics();
+  raise exception 'HATA: anon eski get_admin_metrics çağırabildi!';
+exception
+  when insufficient_privilege then
+    raise notice 'OK: anon eski get_admin_metrics engellendi.';
+end $$;
+
+reset role;
+
+-- 13) Gizlilik eşiği (<5 farklı cihaz verisi gizlenir)
+insert into public.events (device_id, kart_id, tip)
+values ('33333333-3333-4333-8333-333333333333', 'kritik-04', 'yanlis');
+
+do $$
+declare
+  v_stats jsonb;
+begin
+  select public.get_admin_stats_secure() into v_stats;
+  if coalesce((v_stats->'positive_signals'->>'yeterli_veri')::boolean, true) then
+    raise exception 'HATA: 5 cihaz altında positive_signals yeterli_veri false olmalı!';
+  end if;
+  raise notice 'OK: 5 cihaz altı gizlilik eşiği doğrulandı.';
+end $$;
+
 rollback;

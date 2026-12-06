@@ -243,19 +243,73 @@ export async function getApprovalCount(): Promise<number> {
   }, 0)
 }
 
-export async function getAdminMetrics(): Promise<{
-  completions: number
+export type AdminStatsData = {
+  completions: { genel: number; kritik: number; toplam: number }
   approvals: number
-  top_wrong: Array<{ kart_id: string; adet: number }>
-}> {
-  return request(async () => {
-    const { data } = await supabase!.rpc('get_admin_metrics')
-    return (data || { completions: 0, approvals: 0, top_wrong: [] }) as {
-      completions: number
-      approvals: number
-      top_wrong: Array<{ kart_id: string; adet: number }>
+  top_wrong: Array<{ kart_id: string; oran: number | null; yeterli_veri: boolean }>
+  positive_signals: {
+    yeterli_veri: boolean
+    yardim_orani: number | null
+    dur_orani: number | null
+  }
+}
+
+export type AdminStatsResult =
+  | { kind: 'ok'; data: AdminStatsData }
+  | { kind: 'invalid' }
+  | { kind: 'rate-limited' }
+  | { kind: 'network' }
+  | { kind: 'local' }
+
+/** Yönetim istatistiklerini sunucu PIN doğrulamasıyla Edge Function üzerinden alır. */
+export async function fetchAdminStats(pin: string): Promise<AdminStatsResult> {
+  if (isLocalMode) return { kind: 'local' }
+  const controller = new AbortController()
+  const timer = window.setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch(`${url.replace(/\/+$/, '')}/functions/v1/admin-stats`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: key },
+      body: JSON.stringify({ pin, admin_device_id: getDeviceId() }),
+      signal: controller.signal,
+    })
+    if (response.status === 429) return { kind: 'rate-limited' }
+    if (response.status >= 500) return { kind: 'network' }
+    if (!response.ok) return { kind: 'invalid' }
+    const json = (await response.json()) as { ok?: boolean; data?: AdminStatsData }
+    if (!json?.ok || !json.data) return { kind: 'network' }
+    return { kind: 'ok', data: json.data }
+  } catch {
+    return { kind: 'network' }
+  } finally {
+    window.clearTimeout(timer)
+  }
+}
+
+/** Takım sayacı için ham satır yerine yalnızca sayı güncelleme broadcast sinyalini dinler. */
+export function subscribeTeamCountSignal(
+  onSignal: () => void,
+  onStateChange?: (connected: boolean) => void,
+): () => void {
+  if (!supabase) return () => undefined
+  try {
+    const channel = supabase
+      .channel('team-count-updates')
+      .on('broadcast', { event: 'count_updated' }, () => onSignal())
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          onStateChange?.(true)
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          onStateChange?.(false)
+        }
+      })
+    return () => {
+      void supabase!.removeChannel(channel)
     }
-  }, { completions: 0, approvals: 0, top_wrong: [] })
+  } catch {
+    onStateChange?.(false)
+    return () => undefined
+  }
 }
 
 export function getLocalMentorApprovalCount(): number {

@@ -16,7 +16,7 @@ function addId(value) {
 
 for (const file of fs.readdirSync(CONTENT_DIR)) {
   if (!file.endsWith('.json')) continue
-  if (file === 'characters.json' || file === 'takim.json' || file === 'ui.json') continue
+  if (file === 'characters.json' || file === 'takim.json' || file === 'ui.json' || file === 'version.json') continue
 
   const parsed = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'))
   if (Array.isArray(parsed)) {
@@ -28,6 +28,20 @@ for (const file of fs.readdirSync(CONTENT_DIR)) {
     if (Array.isArray(parsed.kaynak_noktalari)) {
       for (const item of parsed.kaynak_noktalari) {
         if (item && typeof item === 'object') addId(item.id)
+      }
+    }
+    if (Array.isArray(parsed.seviyeler)) {
+      for (const lvl of parsed.seviyeler) {
+        if (Array.isArray(lvl.kartlar)) {
+          for (const card of lvl.kartlar) addId(card?.id)
+        }
+        if (Array.isArray(lvl.varyantlar)) {
+          for (const v of lvl.varyantlar) {
+            if (Array.isArray(v.kartlar)) {
+              for (const card of v.kartlar) addId(card?.id)
+            }
+          }
+        }
       }
     }
   }

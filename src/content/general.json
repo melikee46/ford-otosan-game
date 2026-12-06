@@ -3,6 +3,8 @@
   "baslik": "Vardiya başlıyor",
   "durum": "İstasyonu hızlı değil, dikkatli bir gözle tarıyorsun.",
   "taslak": true,
+  "surum": "v0.1",
+  "onaylayan": "bekliyor",
   "riskler": [
     {"id":"gozluk","etiket":"Gözlük alında","ipucu":"Gözlük gözünde değilse dur ve tak."},
     {"id":"elektrot","etiket":"Aşınmış elektrot başlığı","ipucu":"Başlığın ucunu kontrol et."},

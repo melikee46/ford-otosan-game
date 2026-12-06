@@ -2,12 +2,23 @@ import { z } from 'zod'
 import { readStored, writeStored } from '../lib/storage'
 
 export type MentorChecklist = { kilit: boolean; enerji: boolean; cikis: boolean }
+export type GogglesPosition = 'none' | 'forehead' | 'eyes'
+export type KkdState = {
+  kask: boolean
+  gozluk: GogglesPosition
+  eldiven: boolean
+}
+
 export type GameState = {
   karakter: string | null
   oyuncuAdi: string
   tamamlananKartlar: string[]
+  tamamlananKazanimlar: string[]
+  tamamlananSeviyeler: string[]
   rozetler: string[]
   puan: number
+  durVeSorSayisi: number
+  kkd: KkdState
   dailyStreak: number
   lastActiveDate: string
   generalHazards: string[]
@@ -21,12 +32,22 @@ export type GameState = {
 
 const KEY = 'usta-yolu-state'
 
+export const initialKkd: KkdState = {
+  kask: false,
+  gozluk: 'none',
+  eldiven: false,
+}
+
 export const initialState: GameState = {
   karakter: null,
   oyuncuAdi: '',
   tamamlananKartlar: [],
+  tamamlananKazanimlar: [],
+  tamamlananSeviyeler: [],
   rozetler: [],
   puan: 0,
+  durVeSorSayisi: 0,
+  kkd: initialKkd,
   dailyStreak: 0,
   lastActiveDate: '',
   generalHazards: [],
@@ -39,13 +60,22 @@ export const initialState: GameState = {
 }
 
 const checklistSchema = z.object({ kilit: z.boolean(), enerji: z.boolean(), cikis: z.boolean() })
+const kkdSchema = z.object({
+  kask: z.boolean(),
+  gozluk: z.enum(['none', 'forehead', 'eyes']),
+  eldiven: z.boolean(),
+})
 
 export const gameStateSchema = z.object({
   karakter: z.string().nullable(),
   oyuncuAdi: z.string(),
   tamamlananKartlar: z.array(z.string()),
+  tamamlananKazanimlar: z.array(z.string()).default([]),
+  tamamlananSeviyeler: z.array(z.string()).default([]),
   rozetler: z.array(z.string()),
   puan: z.number(),
+  durVeSorSayisi: z.number().default(0),
+  kkd: kkdSchema.default(initialKkd),
   dailyStreak: z.number(),
   lastActiveDate: z.string(),
   generalHazards: z.array(z.string()),

@@ -40,6 +40,7 @@ export type LogEventDeps = {
   ) => Promise<{ allowed: boolean; currentCount: number }>
   insertEvents: (deviceId: string, events: ValidEvent[]) => Promise<number>
   recordCompletion: (deviceId: string, scenario: ValidScenario) => Promise<boolean>
+  notifyCountUpdated?: () => Promise<void>
   log?: (entry: Record<string, unknown>) => void
 }
 
@@ -262,6 +263,14 @@ export function createLogEventHandler(deps: LogEventDeps) {
       for (const scenario of checked.completions) {
         const recorded = await deps.recordCompletion(checked.deviceId, scenario)
         if (recorded) completed += 1
+      }
+
+      if (completed > 0 && deps.notifyCountUpdated) {
+        try {
+          await deps.notifyCountUpdated()
+        } catch {
+          // Yayın hatası kayıt yanıtını bozmaz; pano 10 sn polling yedeğiyle güncellenir.
+        }
       }
 
       return json(200, { ok: true, accepted: inserted, completed }, cors)

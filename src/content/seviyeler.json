@@ -1,0 +1,546 @@
+{
+  "hucreKod": "HÜCRE 01 · GÖVDE · KAYNAK",
+  "kazanimlar": [
+    {
+      "id": "ariza-bildirim",
+      "etiket": "Bildirim",
+      "tamAd": "Arıza okuma ve yardım bildirimi",
+      "neden_onemli": "Panel uyarısını okuyup Takım Lideri'ne bildirmek ortak durum resmi oluşturur.",
+      "x": 310,
+      "y": 154,
+      "zoomViewBox": "210 95 160 115",
+      "seviye_id": "s1",
+      "kart_id": "kritik-01"
+    },
+    {
+      "id": "guvenli-durdurma",
+      "etiket": "Durdurma",
+      "tamAd": "Onaylı durdurma ve ana şalter",
+      "neden_onemli": "Bekleme modu izolasyon değildir; onaylı yöntemle enerji kesilmelidir.",
+      "x": 286,
+      "y": 78,
+      "zoomViewBox": "205 28 155 110",
+      "seviye_id": "s1",
+      "kart_id": "kritik-02"
+    },
+    {
+      "id": "kilit",
+      "etiket": "Kilit",
+      "tamAd": "Kişisel kilit tutucusu",
+      "neden_onemli": "Kişisel kilit, müdahale sırasında kendi güvenlik sınırını görünür kılar.",
+      "x": 66,
+      "y": 78,
+      "zoomViewBox": "10 25 145 110",
+      "seviye_id": "s1",
+      "kart_id": "kritik-03"
+    },
+    {
+      "id": "sifir-enerji",
+      "etiket": "0 Enerji",
+      "tamAd": "Sıfır enerji doğrulaması",
+      "neden_onemli": "Elektrik kesilse bile elektrik, hava, yerçekimi ve ısı ayrı ayrı doğrulanmalıdır.",
+      "x": 168,
+      "y": 92,
+      "zoomViewBox": "95 35 165 120",
+      "seviye_id": "s1",
+      "kart_id": "kritik-04"
+    },
+    {
+      "id": "basinc-bosaltma",
+      "etiket": "Basınç",
+      "tamAd": "Hava vanası ve basınç göstergesi",
+      "neden_onemli": "Kıskaçta sıkışan hava basıncı gösterge sıfırı göstermeden boşalmış sayılmaz.",
+      "x": 228,
+      "y": 134,
+      "zoomViewBox": "155 75 155 115",
+      "seviye_id": "s2",
+      "kart_id": "enerji-02"
+    },
+    {
+      "id": "kkd",
+      "etiket": "KKD",
+      "tamAd": "Uygun KKD ve göz hizası kontrolü",
+      "neden_onemli": "Gözlük gözde, kask ve eldiven tam takılı olmadan müdahaleye geçilmez.",
+      "x": 58,
+      "y": 154,
+      "zoomViewBox": "5 100 140 105",
+      "seviye_id": "s1",
+      "kart_id": "kritik-05"
+    },
+    {
+      "id": "cikis-kontrolu",
+      "etiket": "Çıkış",
+      "tamAd": "Çıkış kontrolü ve yetki devri",
+      "neden_onemli": "Kapı kapatılmadan alet ve kişi kontrolü tamamlanır; yeniden başlatma yetkiliye devredilir.",
+      "x": 122,
+      "y": 166,
+      "zoomViewBox": "55 105 155 105",
+      "seviye_id": "s1",
+      "kart_id": "kritik-06"
+    }
+  ],
+  "seviyeler": [
+    {
+      "id": "s1",
+      "kod": "S1",
+      "baslik": "Kilitle ve doğrula",
+      "aciklama": "Hücre durduğunda bildirim, kişisel kilit, sıfır enerji ve çıkış devri.",
+      "durum": "acik",
+      "rozet_id": "dijital",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor"
+    },
+    {
+      "id": "s2",
+      "kod": "S2",
+      "baslik": "Depolanmış enerji",
+      "aciklama": "Kıskaçta kalan basınç ve yerçekimi ile düşme riski taşıyan parça varyantı.",
+      "durum": "acik",
+      "rozet_id": "depolanmis-enerji",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor",
+      "kartlar": [
+        {
+          "id": "enerji-01",
+          "kazanim_id": "kkd",
+          "tur": "kontrol",
+          "baslik": "Gözlük ve KKD konumunu doğrula.",
+          "durum": "Kıskaçta sıkışmış gövde sacı var. Ana şalter kapalı; müdahale öncesi KKD kontrolünü yapıyorsun.",
+          "illustration": "ppe",
+          "secenekler": [
+            {
+              "metin": "Kaskı, eldiveni ve gözlüğü gözüme tam takarım",
+              "tip": "dogru",
+              "sonuc": "KKD yerleşimi tamam. Gözlük göz hizasında güvende.",
+              "sonraki_id": "enerji-02"
+            },
+            {
+              "metin": "Gözlük alnımda dursa da görürüm",
+              "tip": "yanlis",
+              "sonuc": "Gözlük alında bırakıldığında basınç tahliyesinde koruma sağlamaz.",
+              "sonraki_id": "enerji-01"
+            },
+            {
+              "metin": "Ekipman uygunluğunu Takım Lideri ile kontrol ederim",
+              "tip": "yardim",
+              "sonuc": "Doğru yaklaşım. KKD kontrolünü birlikte doğruladınız.",
+              "sonraki_id": "enerji-02"
+            }
+          ],
+          "neden_onemli": "Basınçlı hava tahliyesinde partikül fırlamasına karşı gözlük göz hizasında olmalıdır.",
+          "durma_kosulu": "Eksik veya hatalı konumdaki KKD ile hücreye yaklaşma.",
+          "usta_notu": "Alındaki gözlük sadece taşıma pozisyonudur, koruma sağlamaz.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "enerji-02",
+          "kazanim_id": "basinc-bosaltma",
+          "tur": "kontrol",
+          "baslik": "Basınç göstergesini ve hava vanasını kontrol et.",
+          "durum": "Elektrik şalteri kilitli ama kıskaç manometresinde hâlâ 4 bar değer görünüyor.",
+          "illustration": "energy",
+          "baski_mesaji": "Ana şalter kapalı zaten, kıskaç açılmaz. Hemen çek sacı.",
+          "secenekler": [
+            {
+              "metin": "Hava vanasını kapatıp tahliye hattından sıfır barı doğrularım",
+              "tip": "dogru",
+              "sonuc": "Tahliye tamamlandı; manometre sıfırı gösteriyor.",
+              "sonraki_id": "enerji-03"
+            },
+            {
+              "metin": "Elektrik kapalı, kıskacı elle çekip açarım",
+              "tip": "yanlis",
+              "sonuc": "Hattaki 4 bar basınç kıskacı aniden kapatabilir.",
+              "sonraki_id": "enerji-02"
+            },
+            {
+              "metin": "Basınç düşmüyor, durup bakıma haber veririm",
+              "tip": "yardim",
+              "sonuc": "Tahliye doğrulaması yapılmadan ilerlemedin; bakım destek ekibi yönlendirildi.",
+              "sonraki_id": "enerji-03"
+            }
+          ],
+          "neden_onemli": "Elektrik kesilse bile pnömatik devrelerde sıkışan basınç hareket enerjisi taşır.",
+          "durma_kosulu": "Manometre sıfırı göstermeden kıskaca el sürme.",
+          "usta_notu": "Ana şalter elektriği keser, hortumdaki havayı boşaltmaz.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "enerji-03",
+          "kazanim_id": "sifir-enerji",
+          "tur": "kontrol",
+          "baslik": "Yerçekimi ve asılı parça yükünü kontrol et.",
+          "durum": "Hava boşaldı; üst taşıyıcıdaki 18 kg'lık parça yalnızca pnömatik pim üzerinde asılı görünüyor.",
+          "illustration": "lock",
+          "secenekler": [
+            {
+              "metin": "Mekanik destek takozu veya askı kilidini yerleştirmeden altına girmem",
+              "tip": "dogru",
+              "sonuc": "Mekanik destek sağlandı; parça düşme riski kontrol altında.",
+              "sonraki_id": "enerji-04"
+            },
+            {
+              "metin": "Basınç boşaldığına göre parça artık oynamaz",
+              "tip": "yanlis",
+              "sonuc": "Basınç sıfırlanınca pim tutuşu gevşer ve parça yerçekimiyle düşebilir.",
+              "sonraki_id": "enerji-03"
+            },
+            {
+              "metin": "Parçayı desteklemek için Takım Lideri'ni çağırırım",
+              "tip": "yardim",
+              "sonuc": "Tek başına müdahale etmeyip mekanik destek için yardım aldın.",
+              "sonraki_id": "enerji-04"
+            }
+          ],
+          "neden_onemli": "Yerçekimi her an etkiyen bir depolanmış enerji kaynağıdır; mekanik destek olmadan altına girilmez.",
+          "durma_kosulu": "Asılı parça mekanik olarak sabitlenmeden çalışma alanına girme.",
+          "usta_notu": "Basınç bittiğinde yerçekimi devreye girer; düşme hattında durma.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "enerji-04",
+          "kazanim_id": "kilit",
+          "tur": "eylem",
+          "baslik": "Hava vanası kilidini doğrula.",
+          "durum": "Tahliye vanasını kapattın. Yan hücreden gelen teknisyenin vanayı yanlışlıkla açma ihtimali var.",
+          "illustration": "lock",
+          "secenekler": [
+            {
+              "metin": "Vana koluna kişisel kilidimi takar ve etiketlerim",
+              "tip": "dogru",
+              "sonuc": "İkinci enerji kaynağı da kişisel kilitle koruma altında.",
+              "sonraki_id": "enerji-05"
+            },
+            {
+              "metin": "Yan tarafa seslenip dokunmayın derim, kilit gerekmez",
+              "tip": "yanlis",
+              "sonuc": "Sözlü uyarı kişisel kilidin yerini tutmaz.",
+              "sonraki_id": "enerji-04"
+            },
+            {
+              "metin": "Vana kilitleme noktasını yetkiliyle doğrularım",
+              "tip": "yardim",
+              "sonuc": "Doğru vana noktası birlikte kilitlendi.",
+              "sonraki_id": "enerji-05"
+            }
+          ],
+          "neden_onemli": "Her enerji kaynağı kendi kilidiyle izole edilmedikçe beklenmedik besleme riski sürer.",
+          "durma_kosulu": "Hava vanası kilitlenmeden parçaya müdahale etme.",
+          "usta_notu": "Sözlü uyarı unutulur; kilit herkesin göreceği kesin sınırdır.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "enerji-05",
+          "kazanim_id": "cikis-kontrolu",
+          "tur": "karar",
+          "baslik": "Çıkış ve yetki devri kontrolünü yap.",
+          "durum": "Parça güvenli şekilde alındı. Mekanik takoz çıkarıldı; hücre içinde alet kalmadı.",
+          "illustration": "handoff",
+          "secenekler": [
+            {
+              "metin": "Kapıyı kapatıp kilidimi söker, yeniden başlatmayı yetkili kişiye devrederim",
+              "tip": "dogru",
+              "sonuc": "Depolanmış enerji senaryosu dikkatli adımlarla tamamlandı.",
+              "sonraki_id": "tamamlandi"
+            },
+            {
+              "metin": "Takozu çıkarmadan vanayı açıp deneme yaparım",
+              "tip": "yanlis",
+              "sonuc": "İçeride kalan takoz ve açık kapıyla enerji verilmez.",
+              "sonraki_id": "enerji-05"
+            },
+            {
+              "metin": "Son kontrol listesini Takım Lideri ile birlikte tamamlarım",
+              "tip": "yardim",
+              "sonuc": "Son kontrol birlikte doğrulandı ve yetkili devri tamamlandı.",
+              "sonraki_id": "tamamlandi"
+            }
+          ],
+          "neden_onemli": "Çıkış kontrolü ve temiz devir, yeniden başlatmada sıkışma veya ekipman hasarını önler.",
+          "durma_kosulu": "Takoz veya alet içerideyken kilit sökme ve enerji verme.",
+          "usta_notu": "İçeri nasıl kilitli girdiysek dışarı da tek tek sayarak çıkarız.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kod": "S3",
+      "baslik": "Tekrar · Ramak kala",
+      "aciklama": "Her açılışta farklı anonim ramak kala örneğiyle kısa (3-4 adım) tazeleme.",
+      "durum": "acik",
+      "rozet_id": "tekrar",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor",
+      "varyantlar": [
+        {
+          "id": "ramak-a",
+          "baslik": "Varyant A · Işık perdesi sıfırlama",
+          "ramak_kala": "Anonim ramak kala örneği: Bir operatör sensör temizliği için hücreye adım attıktan sonra dışarıdaki çalışma arkadaşı reset butonuna uzanmak üzereyken kapı kilidi fark edildi.",
+          "kartlar": [
+            {
+              "id": "tekrar-a-01",
+              "kazanim_id": "ariza-bildirim",
+              "tur": "kontrol",
+              "baslik": "Sensör uyarısını okuyup çevreyi kontrol et.",
+              "durum": "Anonim ramak kala: Işık perdesi kir uyarısı verdi. Başka bir operatör panel başında bekliyor.",
+              "illustration": "alarm",
+              "secenekler": [
+                {
+                  "metin": "Paneldeki operatöre haber verir, hücreyi onaylı yöntemle durdururum",
+                  "tip": "dogru",
+                  "sonuc": "İletişim kuruldu ve hücre güvenli duruma alındı.",
+                  "sonraki_id": "tekrar-a-02"
+                },
+                {
+                  "metin": "Kimseye söylemeden perdeyi hızlıca silerim",
+                  "tip": "yanlis",
+                  "sonuc": "Paneldeki kişi hücrede birinin olduğunu görmeden sıfırlama yapabilir.",
+                  "sonraki_id": "tekrar-a-01"
+                },
+                {
+                  "metin": "Takım Lideri ile temizlik prosedürünü doğrularım",
+                  "tip": "yardim",
+                  "sonuc": "Birlikte güvenli temizlik adımı onaylandı.",
+                  "sonraki_id": "tekrar-a-02"
+                }
+              ],
+              "neden_onemli": "Hücre çevresindeki kişilerin aynı güvenli durumdan haberdar olması şarttır.",
+              "durma_kosulu": "Diğer operatör bilgilendirilmeden ışık perdesi alanına girme.",
+              "usta_notu": "Işık perdesi bir durdurma anahtarı değil, koruma sınırıdır.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            },
+            {
+              "id": "tekrar-a-02",
+              "kazanim_id": "kilit",
+              "tur": "eylem",
+              "baslik": "Kişisel kilidi ve kapı anahtarını uygula.",
+              "durum": "Hücre durduruldu. Şimdi içeri girmeden önce erişim kontrolünü kuracaksın.",
+              "illustration": "lock",
+              "secenekler": [
+                {
+                  "metin": "Kişisel kilidimi takar, kapı anahtarını cebime alırım",
+                  "tip": "dogru",
+                  "sonuc": "İçerideyken dışarıdan sıfırlama ihtimali fiziksel olarak engellendi.",
+                  "sonraki_id": "tekrar-a-03"
+                },
+                {
+                  "metin": "Kapıyı aralık bırakmam yeterli, kilit takmam",
+                  "tip": "yanlis",
+                  "sonuc": "Aralık kapı yanlışlıkla kapatılıp sıfırlanabilir.",
+                  "sonraki_id": "tekrar-a-02"
+                }
+              ],
+              "neden_onemli": "Kapı anahtarını yanında taşımak ve kişisel kilit takmak erken sıfırlamayı önler.",
+              "durma_kosulu": "Anahtar ve kilit kontrolü yapılmadan giriş yok.",
+              "usta_notu": "Kapı anahtarı her zaman giren kişinin üzerinde kalır.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            },
+            {
+              "id": "tekrar-a-03",
+              "kazanim_id": "cikis-kontrolu",
+              "tur": "karar",
+              "baslik": "Temizlik sonrası çıkış ve devir.",
+              "durum": "Sensör temizlendi. Dışarı çıktın ve bez elinde.",
+              "illustration": "exit",
+              "secenekler": [
+                {
+                  "metin": "Alanı kontrol edip kapıyı kapatır, kilidi söküp yetkiliye devrederim",
+                  "tip": "dogru",
+                  "sonuc": "Tekrar senaryosu güvenli biçimde tamamlandı.",
+                  "sonraki_id": "tamamlandi"
+                },
+                {
+                  "metin": "İçeri bakmadan dışarıdan reset düğmesine basarım",
+                  "tip": "yanlis",
+                  "sonuc": "Çıkış kontrolü yapılmadan sıfırlama yapılamaz.",
+                  "sonraki_id": "tekrar-a-03"
+                },
+                {
+                  "metin": "Takım Lideri ile son kontrolü yaparım",
+                  "tip": "yardim",
+                  "sonuc": "Birlikte kontrol tamamlandı.",
+                  "sonraki_id": "tamamlandi"
+                }
+              ],
+              "neden_onemli": "Her çıkışta görsel tarama yapmak unutulan malzeme veya kişi riskini ortadan kaldırır.",
+              "durma_kosulu": "Görsel çıkış kontrolü tamamlanmadan sıfırlama yapma.",
+              "usta_notu": "Ramak kala deneyimleri bir sonraki vardiyanın kalkanıdır.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            }
+          ]
+        },
+        {
+          "id": "ramak-b",
+          "baslik": "Varyant B · Sıcak kaynak ucu ve artık ısı",
+          "ramak_kala": "Anonim ramak kala örneği: Vardiyada arıza sonrası kaynak ucuna eldivensiz dokunulmak üzereyken artık ısı uyarısı fark edilip duruldu.",
+          "kartlar": [
+            {
+              "id": "tekrar-b-01",
+              "kazanim_id": "kkd",
+              "tur": "kontrol",
+              "baslik": "Isı ve KKD kontrolü yap.",
+              "durum": "Anonim ramak kala: Kaynak tabancası ucu 2 dakika önce aktifmiş. Kıvılcım yok ama yüzey sıcak.",
+              "illustration": "ppe",
+              "secenekler": [
+                {
+                  "metin": "Uygun ısı eldivenimi ve gözlüğümü takar, soğuma süresini beklerim",
+                  "tip": "dogru",
+                  "sonuc": "Uygun KKD ve soğuma kontrolü ile güvenli adım attın.",
+                  "sonraki_id": "tekrar-b-02"
+                },
+                {
+                  "metin": "Kıvılcım yok, çıplak elle ucu kontrol ederim",
+                  "tip": "yanlis",
+                  "sonuc": "Artık ısı görünmez ama ciddi yanık riski taşır.",
+                  "sonraki_id": "tekrar-b-01"
+                },
+                {
+                  "metin": "Uygun eldiveni Takım Lideri ile doğrularım",
+                  "tip": "yardim",
+                  "sonuc": "Doğru koruyucu eldiven teyit edildi.",
+                  "sonraki_id": "tekrar-b-02"
+                }
+              ],
+              "neden_onemli": "Artık ısı, elektrik ve hava kesildikten sonra da devam eden görünmez bir enerjidir.",
+              "durma_kosulu": "Soğuma ve uygun KKD doğrulanmadan sıcak uca dokunma.",
+              "usta_notu": "Isı gözle görünmez; elini uzatmadan önce daima doğrula.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            },
+            {
+              "id": "tekrar-b-02",
+              "kazanim_id": "sifir-enerji",
+              "tur": "kontrol",
+              "baslik": "Sıfır enerji ve artık ısıyı doğrula.",
+              "durum": "Kaynak akımı kesik görünüyor; şimdi dört enerji kaynağını da kontrol ediyorsun.",
+              "illustration": "energy",
+              "secenekler": [
+                {
+                  "metin": "Elektrik, hava, yerçekimi ve ısıyı tek tek doğrularım",
+                  "tip": "dogru",
+                  "sonuc": "Tüm enerji kaynakları sıfırlandı ve doğrulandı.",
+                  "sonraki_id": "tekrar-b-03"
+                },
+                {
+                  "metin": "Sadece elektrik şalterine bakıp devam ederim",
+                  "tip": "yanlis",
+                  "sonuc": "Tek kaynağa bakmak depolanmış diğer enerjileri gizler.",
+                  "sonraki_id": "tekrar-b-02"
+                }
+              ],
+              "neden_onemli": "Sıfır enerji dört kaynağın tamamını kapsar.",
+              "durma_kosulu": "Dört enerji kaynağı da teyit edilmeden dokunma.",
+              "usta_notu": "Görünmeyen enerjiye karşı en güçlü kontrol listeyle saymaktır.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            },
+            {
+              "id": "tekrar-b-03",
+              "kazanim_id": "cikis-kontrolu",
+              "tur": "karar",
+              "baslik": "Ramak kala notunu paylaş ve devret.",
+              "durum": "Bakım ucu soğuduktan sonra değiştirildi. Şimdi vardiya devrini yapıyorsun.",
+              "illustration": "handoff",
+              "secenekler": [
+                {
+                  "metin": "Çıkış kontrolünü tamamlar, sıcak yüzey gözlemini Takım Lideri'ne aktarırım",
+                  "tip": "dogru",
+                  "sonuc": "Bilgi paylaşımı ile tekrar senaryosu tamamlandı.",
+                  "sonraki_id": "tamamlandi"
+                },
+                {
+                  "metin": "Kimseye bildirmeden doğrudan üretime başlarım",
+                  "tip": "yanlis",
+                  "sonuc": "Yetki devri ve uyarı paylaşımı atlanamaz.",
+                  "sonraki_id": "tekrar-b-03"
+                },
+                {
+                  "metin": "Kontrolü Takım Lideri ile tamamlarım",
+                  "tip": "yardim",
+                  "sonuc": "Birlikte kontrol ve devir tamamlandı.",
+                  "sonraki_id": "tamamlandi"
+                }
+              ],
+              "neden_onemli": "Anonim ramak kala paylaşımı ekibin aynı noktaya dikkat etmesini sağlar.",
+              "durma_kosulu": "Çıkış kontrolü ve devir olmadan yeniden başlatma yok.",
+              "usta_notu": "Durup paylaşmak, ekibi birlikte güçlendirir.",
+              "taslak": true,
+              "surum": "v0.1",
+              "onaylayan": "bekliyor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kilitli-pres",
+      "kod": "S4",
+      "baslik": "Pres atölyesi",
+      "aciklama": "Pres hattı kalıp kilitleme ve ışık perdesi müdahale senaryosu.",
+      "durum": "kilitli",
+      "etiket": "Yakında",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor"
+    },
+    {
+      "id": "kilitli-genel",
+      "kod": "S5",
+      "baslik": "Genel istasyon kontrolü",
+      "aciklama": "Vardiya başı istasyon tarama ve ekipman doğrulama senaryosu.",
+      "durum": "kilitli",
+      "etiket": "Yakında",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor"
+    }
+  ],
+  "rozetler": [
+    {
+      "id": "dijital",
+      "baslik": "Dijital rozet",
+      "aciklama": "S1 Kilitle ve doğrula simülasyonu tamamlanınca açılır.",
+      "durum": "simülasyon"
+    },
+    {
+      "id": "depolanmis-enerji",
+      "baslik": "Enerji kontrolü rozeti",
+      "aciklama": "S2 Depolanmış enerji senaryosu tamamlanınca açılır.",
+      "durum": "simülasyon"
+    },
+    {
+      "id": "tekrar",
+      "baslik": "Ramak kala rozeti",
+      "aciklama": "S3 Tekrar senaryosu tamamlanınca açılır.",
+      "durum": "simülasyon"
+    },
+    {
+      "id": "altin",
+      "baslik": "Altın rozet",
+      "aciklama": "Mentor onayı gerekir. Sahada gözlem sonrası açılır.",
+      "durum": "mentor_kilitli"
+    }
+  ]
+}

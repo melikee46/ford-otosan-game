@@ -1,6 +1,30 @@
 [
-  {"id":"usta","ad":"Usta","rol":"Tecrübeli · sıcak","not":"Sakin ol. Önce durumu gör, sonra elini uzat.","hair":"short","body":"wide","skin":"gold"},
-  {"id":"lider","ad":"Takım Lideri","rol":"Yardımcı · sakin","not":"Emin değilsen birlikte bakarız; soru sormak serbest.","hair":"curl","body":"round","skin":"brown"},
-  {"id":"hat","ad":"Hat","rol":"Üretim baskısı","not":"Hat bekliyor, bir saniyelik iş.","hair":"cap","body":"slim","skin":"light"},
-  {"id":"gezgin","ad":"Gezgin","rol":"Yeni göz · dikkatli","not":"Bir şeyi bilmiyorsam durur ve sorarım.","hair":"long","body":"tall","skin":"olive"}
+  {
+    "id": "op-01",
+    "ad": "Operatör 01",
+    "rol": "Geniş gövde · kask silueti",
+    "silhouette": "broad-cap",
+    "not": "Önce durumu gör, sonra elini uzat."
+  },
+  {
+    "id": "op-02",
+    "ad": "Operatör 02",
+    "rol": "Orta gövde · toplu saç silueti",
+    "silhouette": "compact-bun",
+    "not": "Emin değilsen birlikte doğrularız."
+  },
+  {
+    "id": "op-03",
+    "ad": "Operatör 03",
+    "rol": "Uzun gövde · kısa siluet",
+    "silhouette": "tall-short",
+    "not": "Basınç veya hareket belirtisinde dur."
+  },
+  {
+    "id": "op-04",
+    "ad": "Operatör 04",
+    "rol": "İnce gövde · uzun siluet",
+    "silhouette": "slim-long",
+    "not": "Bilmediğim adımda durur ve sorarım."
+  }
 ]

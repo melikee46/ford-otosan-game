@@ -15,8 +15,22 @@ export function Button({
   )
 }
 
-export function Card({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <section className={`card ${dark ? 'dark-card' : ''}`}>{children}</section>
+export function Card({
+  children,
+  dark = false,
+  className = '',
+  style,
+}: {
+  children: ReactNode
+  dark?: boolean
+  className?: string
+  style?: React.CSSProperties
+}) {
+  return (
+    <section className={`card ${dark ? 'dark-card' : ''} ${className}`.trim()} style={style}>
+      {children}
+    </section>
+  )
 }
 
 export function ProgressBar() {
@@ -27,8 +41,8 @@ export function ProgressBar() {
   )
 }
 
-export function Badge({ children }: { children: ReactNode }) {
-  return <span className="badge">{children}</span>
+export function Badge({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <span className={`badge ${className}`.trim()}>{children}</span>
 }
 
 export function useOnlineStatus(): boolean {

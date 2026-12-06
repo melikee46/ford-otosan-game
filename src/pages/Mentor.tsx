@@ -17,6 +17,7 @@ import {
   type MentorChecklistPayload,
 } from '../lib/supabase'
 import { Badge, Button, Card, ScreenShell, useOnlineStatus } from '../components/ui'
+import { IconAlert, IconCheck, IconClock } from '../components/Icons'
 
 const askText = uiText.mentorAsk
 const mentorText = uiText.mentor
@@ -146,7 +147,7 @@ export function MentorAsk() {
         {phase === 'offline' && (
           <Card>
             <p className="danger-text" role="status">
-              ⚠ {uiText.offlineMessages.mentorAsk}
+              <IconAlert size={14} /> {uiText.offlineMessages.mentorAsk}
             </p>
           </Card>
         )}
@@ -154,7 +155,7 @@ export function MentorAsk() {
         {phase === 'creating' && (
           <Card>
             <p role="status" aria-live="polite">
-              ⏳ {askText.creating}
+              <IconClock size={14} /> {askText.creating}
             </p>
           </Card>
         )}
@@ -168,7 +169,10 @@ export function MentorAsk() {
             </div>
             <Card>
               <div role="status" aria-live="polite">
-                <strong>{phase === 'approved' ? `✓ ${askText.approved}` : `⏳ ${askText.waiting}`}</strong>
+                <strong>
+                  {phase === 'approved' ? <IconCheck size={14} /> : <IconClock size={14} />}{' '}
+                  {phase === 'approved' ? askText.approved : askText.waiting}
+                </strong>
                 <p className="muted">{phase === 'approved' ? askText.approvedHelp : askText.waitingHelp}</p>
               </div>
             </Card>
@@ -178,7 +182,9 @@ export function MentorAsk() {
         {(phase === 'expired' || phase === 'error') && (
           <Card>
             <div role="alert">
-              <strong>⚠ {phase === 'expired' ? askText.expiredTitle : askText.errorTitle}</strong>
+              <strong>
+                <IconAlert size={14} /> {phase === 'expired' ? askText.expiredTitle : askText.errorTitle}
+              </strong>
               <p className="muted">{phase === 'expired' ? askText.expiredHelp : askText.errorHelp}</p>
             </div>
             <Button onClick={newCode}>{askText.newCode}</Button>
@@ -267,7 +273,7 @@ export function Mentor() {
           {offline && (
             <Card>
               <p className="danger-text" role="status">
-                ⚠ {uiText.offlineMessages.mentorConfirm}
+                <IconAlert size={14} /> {uiText.offlineMessages.mentorConfirm}
               </p>
             </Card>
           )}
@@ -275,7 +281,7 @@ export function Mentor() {
           {approved ? (
             <Card>
               <p className="mentor-badge" role="status" aria-live="polite">
-                ✓ {message}
+                <IconCheck size={14} /> {message}
               </p>
               <Button variant="ghost" onClick={reset}>
                 {mentorText.another}
@@ -339,7 +345,7 @@ export function Mentor() {
               <div aria-live="polite">
                 {message && (
                   <p className="danger-text" role="alert" style={{ marginTop: 12 }}>
-                    ⚠ {message}
+                    <IconAlert size={14} /> {message}
                   </p>
                 )}
               </div>

@@ -6,6 +6,7 @@ import { Badge, Button, Card, ProgressBar, ScreenShell } from '../components/ui'
 import { ScenarioArt } from '../components/ScenarioArt'
 import { recordCompletion, recordEvent } from '../lib/supabase'
 import { triggerCautionFeedback, useAudioFeedback } from '../lib/feedback'
+import { IconCheck, IconStop, IconVolume } from '../components/Icons'
 
 type Props = {
   state: GameState
@@ -33,14 +34,14 @@ export function GeneralScenario({ state, persist, onFinish, onStop }: Props) {
       const next = [...found, id]
       setFound(next)
       persist({ ...state, generalHazards: next })
-      setMessage(`✓ ${risk.etiket}: ${risk.ipucu}`)
+      setMessage(`${risk.etiket}: ${risk.ipucu}`)
       if (next.length === generalScenario.riskler.length) {
         window.setTimeout(() => setStage('weld'), 550)
       }
     } else {
       triggerCautionFeedback(70)
       setCautionFeedback(true)
-      setMessage('⚠ Burada belirgin bir risk görmedin. İpucu: alanın tamamını yavaşça tara.')
+      setMessage('Burada belirgin bir risk görmedin. İpucu: alanın tamamını yavaşça tara.')
     }
   }
 
@@ -50,11 +51,11 @@ export function GeneralScenario({ state, persist, onFinish, onStop }: Props) {
     if (!correct) {
       triggerCautionFeedback(70)
       setCautionFeedback(true)
-      setMessage('⚠ Bir daha bak. Usta: görsel kontrolü varsayıma bırakma.')
+      setMessage('Bir daha bak. Usta: görsel kontrolü varsayıma bırakma.')
       return
     }
     setCautionFeedback(false)
-    setMessage(safe ? '✓ Geçer: dikiş temiz görünüyor.' : '✓ Ayır ve yetkiliye bildir: doğru karar.')
+    setMessage(safe ? 'Geçer: dikiş temiz görünüyor.' : 'Ayır ve yetkiliye bildir: doğru karar.')
     if (weld === generalScenario.kaynak_noktalari.length - 1) {
       const next = markDaily({
         ...state,
@@ -99,7 +100,8 @@ export function GeneralScenario({ state, persist, onFinish, onStop }: Props) {
       {!isUnlocked && (
         <div className="audio-unlock-row">
           <button type="button" className="button ghost audio-btn" onClick={() => unlockAudio()}>
-            🔊 {uiText.audio.unlock}
+            <IconVolume size={16} />
+            {uiText.audio.unlock}
           </button>
         </div>
       )}
@@ -120,7 +122,7 @@ export function GeneralScenario({ state, persist, onFinish, onStop }: Props) {
                 aria-label={`${item.etiket}${found.includes(item.id) ? ' bulundu' : ''}`}
                 onClick={() => tapRisk(item.id)}
               >
-                {found.includes(item.id) ? '✓' : '?'}
+                {found.includes(item.id) ? <IconCheck size={16} /> : '?'}
               </button>
             ))}
           </div>
@@ -170,7 +172,8 @@ export function GeneralScenario({ state, persist, onFinish, onStop }: Props) {
           onStop()
         }}
       >
-        <span aria-hidden="true">■</span>DUR
+        <IconStop size={14} />
+        DUR
       </button>
     </ScreenShell>
   )

@@ -1,19 +1,36 @@
 :root {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #14213d;
-  background: #f5f3ee;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Koyu endüstriyel blueprint paleti */
+  --bg: #0c1220;
+  --surface: #131c2e;
+  --surface-2: #1c2840;
+  --line: #2a3a58;
+  --text: #edf2f7;
+  --muted: #9aa8c2;
+  --accent: #f07b3f;
+  --accent-ink: #0c1220;
+  --ok: #38a169;
+  --ok-text: #7ae2a8;
+  --danger: #c93b3b;
+
+  /* Geriye dönük uyumlu eşlemeler */
+  --navy: var(--bg);
+  --navy-2: var(--surface);
+  --orange: var(--accent);
+  --orange-bright: var(--accent);
+  --cream: var(--bg);
+  --ink: var(--text);
+  --success: var(--ok);
+  --white: var(--surface);
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
-  --navy: #14213d;
-  --navy-2: #203258;
-  --orange: #b84310;
-  --orange-bright: #f28b54;
-  --cream: #f5f3ee;
-  --ink: #14213d;
-  --muted: #525c73;
-  --line: #d7d9de;
-  --danger: #b52b2b;
-  --success: #246a47;
-  --white: #fff;
+  color-scheme: dark;
 }
 
 * {
@@ -23,18 +40,20 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--cream);
+  background: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
 }
 
 button {
   font: inherit;
+  color: inherit;
 }
 
 h1,
 h2,
 h3 {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-display);
   margin: 0;
 }
 
