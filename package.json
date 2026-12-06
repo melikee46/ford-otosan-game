@@ -13,9 +13,12 @@
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
+    "@supabase/supabase-js": "latest",
+    "qrcode": "latest",
     "vite": "latest"
   },
   "devDependencies": {
-    "typescript": "latest"
+    "typescript": "latest",
+    "@types/qrcode": "latest"
   }
 }

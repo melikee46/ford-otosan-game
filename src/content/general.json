@@ -1,16 +1,20 @@
-[
-  {
-    "id": "genel-01",
-    "tur": "karar",
-    "baslik": "Sinyal lambası yanıyor ama anlamından emin değilsin.",
-    "durum": "Paneldeki uyarı, tanıdık olmayan bir kod gösteriyor.",
-    "secenekler": [
-      { "metin": "Emin değilim, prosedürü ve ustayı kontrol ederim", "tip": "yardim", "sonuc": "Belirsizliği fark etmek güçlü bir güvenlik kararıdır.", "sonraki_id": "genel-01" },
-      { "metin": "Uyarıyı görmezden gelirim", "tip": "yanlis", "sonuc": "Belirsizlik çözülmeden işlem yaptın.", "sonraki_id": "genel-01" }
-    ],
-    "neden_onemli": "Anlamını bilmediğin bir sinyal, durup doğrulamak için yeterli sebeptir.",
-    "durma_kosulu": "Kod doğrulanmadan ve yetkili kişi onaylamadan işlem yapma.",
-    "usta_notu": "Yardım istemek işin bir parçasıdır.",
-    "taslak": true
-  }
-]
+{
+  "id": "genel-vardiya",
+  "baslik": "Vardiya başlıyor",
+  "durum": "İstasyonu hızlı değil, dikkatli bir gözle tarıyorsun.",
+  "taslak": true,
+  "riskler": [
+    {"id":"gozluk","etiket":"Gözlük alında","ipucu":"Gözlük gözünde değilse dur ve tak."},
+    {"id":"elektrot","etiket":"Aşınmış elektrot başlığı","ipucu":"Başlığın ucunu kontrol et."},
+    {"id":"hortum","etiket":"Hasarlı hortum","ipucu":"Hava hattında kesik veya ezik ara."},
+    {"id":"yanici","etiket":"Yanıcı malzeme","ipucu":"Kaynak alanında yanıcı malzeme olmamalı."},
+    {"id":"zemin","etiket":"Kirli zemin","ipucu":"Ayağının bastığı alanı da kontrol et."}
+  ],
+  "kaynak_noktalari": [
+    {"id":"k1","baslik":"Başlık biraz daha gider","ipucu":"Aşınmayı görünce değiştirmek veya bildirmek gerekir.","guvenli":false},
+    {"id":"k2","baslik":"Dün kontrol edildi","ipucu":"Her vardiya kendi kontrolünü yapar.","guvenli":false},
+    {"id":"k3","baslik":"Dikiş temiz görünüyor","ipucu":"Bu kaynak noktası geçer.","guvenli":true},
+    {"id":"k4","baslik":"Kıvılcım izi var","ipucu":"Ayır ve yetkiliye bildir.","guvenli":false},
+    {"id":"k5","baslik":"Dikiş düzgün","ipucu":"Görsel kontrolünü kayda al.","guvenli":true}
+  ]
+}
