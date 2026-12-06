@@ -4,7 +4,7 @@ import type { RealtimeChannel } from '@supabase/supabase-js'
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const isLocalMode = !url || !key
-export const supabase = !isLocalMode ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) : null
+export const supabase = !isLocalMode ? createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } }) : null
 const DEVICE_KEY = 'usta-yolu-device-id'
 const EVENT_QUEUE_KEY = 'usta-yolu-event-queue'
 const MENTOR_COUNT_KEY = 'usta-yolu-mentor-approval-count'
