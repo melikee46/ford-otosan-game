@@ -1,10 +1,15 @@
 import { createClient } from '@supabase/supabase-js'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-export const isLocalMode = !url || !key
-export const supabase = !isLocalMode ? createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } }) : null
+const rawUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const rawKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+function clean(value: string | undefined) { return value?.trim().replace(/^['"]|['"]$/g, '') || '' }
+const url = clean(rawUrl)
+const key = clean(rawKey)
+function validHttpUrl(value: string) { try { const parsed = new URL(value); return parsed.protocol === 'http:' || parsed.protocol === 'https:' } catch { return false } }
+export const supabaseConfigError = url && !validHttpUrl(url) ? 'VITE_SUPABASE_URL geçerli bir http/https adresi değil.' : ''
+export const isLocalMode = !validHttpUrl(url) || !key
+export const supabase = !isLocalMode ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) : null
 const DEVICE_KEY = 'usta-yolu-device-id'
 const EVENT_QUEUE_KEY = 'usta-yolu-event-queue'
 const MENTOR_COUNT_KEY = 'usta-yolu-mentor-approval-count'
